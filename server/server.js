@@ -20,7 +20,7 @@ app.use('/api/students', studentRoutes);
 // Serve React frontend
 app.use(express.static(path.join(__dirname, '../client/build')));
 
-app.get('*', (req, res) => {
+app.get('/{*path}', (req, res) => {
   res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
 });
 
